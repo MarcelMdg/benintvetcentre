@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">Bénin TVET Centre - Former aujourd'hui, employer demain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.fog.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0A2A43 0%, #1B9C68 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #F9A620, #1B9C68);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        .vanta-canvas {
+            position: absolute !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                 <img src="img.jpg" alt="BTC Bénin TVET Centre" class="h-[50px] md:h-[63px] w-auto object-contain">
+
+                    <!-- <div class="ml-2 text-sm font-medium text-gray-600">Bénin TVET Centre</div>-->
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-blue-900 font-medium" data-i18n="navHome">Accueil</a>
+                        <a href="about.html" class="nav-link text-gray-700" data-i18n="navAbout">À propos</a>
+                        <a href="services.html" class="nav-link text-gray-700" data-i18n="navServices">Services</a>
+                        <a href="formations.html" class="nav-link text-gray-700" data-i18n="navTraining">Formations</a>
+                        <a href="contact.html" class="nav-link text-gray-700" data-i18n="navContact">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="language-switcher" class="flex items-center border border-gray-300 rounded-full p-1 bg-gray-100">
+                        <button class="lang-btn bg-orange-500 text-white font-semibold text-xs px-3 py-1 rounded-full transition-all" data-lang="fr">FR</button>
+                        <button class="lang-btn text-gray-700 font-semibold text-xs px-3 py-1 rounded-full transition-all" data-lang="en">EN</button>
+                    </div>
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-gray-700 hover:text-orange-500">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+            <div class="flex flex-col space-y-4 pt-4">
+                <a href="index.html" class="text-blue-900 font-medium hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navHome">Accueil</a>
+                <a href="about.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navAbout">À propos</a>
+                <a href="services.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navServices">Services</a>
+                <a href="formations.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navTraining">Formations</a>
+                <a href="contact.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navContact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6 animate-fade-in" data-i18n="heroTitle">
+                        Former aujourd'hui,<br>
+                        <span class="text-gradient">employer demain</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-200 animate-fade-in delay-1" data-i18n="heroSubtitle">
+                        L'EFTP au service du développement du Bénin. Le Benin TVET Centre forme, accompagne et insère les jeunes dans l'emploi grâce à une approche innovante alliant formation professionnelle, recherche, conseil stratégique et partenariat avec les entreprises.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 animate-fade-in delay-2">
+                        <button class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105" data-i18n="btnEnroll">
+                            <i class="fas fa-graduation-cap mr-2"></i>
+                            S'inscrire à une formation
+                        </button>
+                        <button class="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-8 py-4 rounded-lg font-semibold transition-all" data-i18n="btnCollaborate">
+                            <i class="fas fa-handshake mr-2"></i>
+                            Collaborer avec nous
+                        </button>
+                    </div>
+                </div>
+                <div class="animate-fade-in delay-3">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-gradient-to-r from-orange-400 to-green-400 rounded-full mx-auto mb-6 flex items-center justify-center">
+                                <i class="fas fa-users text-4xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-4" data-i18n="statsTrained">+500 jeunes formés</h3>
+                            <p class="text-gray-200 mb-6" data-i18n="statsSubtitle">Et intégrés dans l'emploi ou créateurs d'entreprise</p>
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div>
+                                    <div class="text-3xl font-bold text-orange-400">85%</div>
+                                    <div class="text-sm text-gray-300" data-i18n="statsRateLabel">Taux d'insertion</div>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold text-green-400">12</div>
+                                    <div class="text-sm text-gray-300" data-i18n="statsPartnersLabel">Partenaires actifs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-white section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 section-title" data-i18n="domainsTitle">Nos domaines d'intervention</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto section-subtitle" data-i18n="domainsSubtitle">Des solutions complètes pour le développement des compétences et l'insertion professionnelle</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200">
+                    <div class="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="card1Title">Formation professionnelle & numérique</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="card1Text">Formations pratiques, modulaires et certifiantes adaptées aux besoins du marché</p>
+                    <a href="formations.html" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        <span data-i18n="linkMore">En savoir plus</span> <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl border border-orange-200">
+                    <div class="w-16 h-16 bg-orange-600 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="card2Title">Conseil & renforcement institutionnel</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="card2Text">Accompagnement stratégique pour les centres de formation et institutions</p>
+                    <a href="services.html" class="text-orange-600 font-semibold hover:text-orange-800 transition-colors">
+                        <span data-i18n="linkMore">En savoir plus</span> <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl border border-green-200">
+                    <div class="w-16 h-16 bg-green-600 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-user-tie text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="card3Title">Recrutement & placement</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="card3Text">Mise en relation jeunes-entreprises et accompagnement à l'emploi</p>
+                    <a href="services.html" class="text-green-600 font-semibold hover:text-green-800 transition-colors">
+                        <span data-i18n="linkMore">En savoir plus</span> <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl border border-purple-200">
+                    <div class="w-16 h-16 bg-purple-600 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-seedling text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="card4Title">Programmes jeunesse & insertion</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="card4Text">Initiatives spécifiques pour l'entrepreneuriat jeunesse et féminin</p>
+                    <a href="services.html" class="text-purple-600 font-semibold hover:text-purple-800 transition-colors">
+                        <span data-i18n="linkMore">En savoir plus</span> <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-2xl border border-red-200">
+                    <div class="w-16 h-16 bg-red-600 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-search text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="card5Title">Recherche & études</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="card5Text">Analyse du marché du travail et développement de curricula innovants</p>
+                    <a href="services.html" class="text-red-600 font-semibold hover:text-red-800 transition-colors">
+                        <span data-i18n="linkMore">En savoir plus</span> <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-indigo-50 to-indigo-100 p-8 rounded-2xl border border-indigo-200">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4" data-i18n="card6Title">Innovation pédagogique</h3>
+                    <p class="text-gray-600 mb-6" data-i18n="card6Text">Développement de méthodes d'apprentissage modernes et efficaces</p>
+                    <a href="formations.html" class="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
+                        <span data-i18n="linkMore">En savoir plus</span> <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50 section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 section-title" data-i18n="valuesTitle">Pourquoi choisir le BTC ?</h2>
+                <p class="text-xl text-gray-600 section-subtitle" data-i18n="valuesSubtitle">Nos valeurs fondamentales pour un impact durable</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-lightbulb text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="val1Title">Innovation</h3>
+                    <p class="text-gray-600" data-i18n="val1Text">Des méthodes pédagogiques modernes et adaptées aux besoins du marché</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-hands-helping text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="val2Title">Inclusion</h3>
+                    <p class="text-gray-600" data-i18n="val2Text">Une approche équitable pour tous les jeunes, sans discrimination</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-award text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="val3Title">Excellence</h3>
+                    <p class="text-gray-600" data-i18n="val3Text">Un standard élevé de qualité dans tous nos programmes</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-briefcase text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="val4Title">Professionnalisme</h3>
+                    <p class="text-gray-600" data-i18n="val4Text">Une équipe qualifiée et engagée pour votre réussite</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="val5Title">Impact social</h3>
+                    <p class="text-gray-600" data-i18n="val5Text">Un impact mesurable sur l'emploi et le développement local</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-blue-900 section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl font-bold text-white mb-4 section-title" data-i18n="ctaTitle">Prêt à transformer votre avenir ?</h2>
+                <p class="text-xl text-blue-200 section-subtitle" data-i18n="ctaSubtitle">Rejoignez notre communauté et bénéficiez de nos solutions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+                    <div class="w-16 h-16 bg-orange-500 rounded-xl mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-bullhorn text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4" data-i18n="cta1Title">Publier une offre d'emploi</h3>
+                    <p class="text-blue-200 mb-6" data-i18n="cta1Text">Trouvez les talents adaptés à vos besoins parmi nos jeunes formés</p>
+                    <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-all" data-i18n="cta1Btn">
+                        Publier maintenant
+                    </button>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-xl mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-download text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4" data-i18n="cta2Title">Télécharger notre brochure</h3>
+                    <p class="text-blue-200 mb-6" data-i18n="cta2Text">Découvrez tous nos programmes et services en détail</p>
+                    <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-all" data-i18n="cta2Btn">
+                        Télécharger
+                    </button>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+                    <div class="w-16 h-16 bg-purple-500 rounded-xl mx-auto mb-6 flex items-center justify-center">
+                        <i class="fas fa-comments text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4" data-i18n="cta3Title">Rejoindre notre communauté</h3>
+                    <p class="text-blue-200 mb-6" data-i18n="cta3Text">Restez informé de nos actualités et opportunités</p>
+                    <button class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold transition-all" data-i18n="cta3Btn">
+                        Rejoindre
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 section-title" data-i18n="testiTitle">Ils nous font confiance</h2>
+                <p class="text-xl text-gray-600 section-subtitle" data-i18n="testiSubtitle">Témoignages de nos apprenants et partenaires</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Marie K.</h4>
+                            <p class="text-gray-600 text-sm" data-i18n="testi1Job">Apprenante en informatique</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4" data-i18n="testi1Quote">
+                        "Grâce à la formation BTC, j'ai acquis des compétences en développement web et j'ai maintenant mon propre cabinet de services numériques."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Jean-Pierre D.</h4>
+                            <p class="text-gray-600 text-sm" data-i18n="testi2Job">Électricien installateur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4" data-i18n="testi2Quote">
+                        "La formation m'a permis de me spécialiser dans l'électricité solaire. Aujourd'hui, j'ai créé mon entreprise et j'emploie 3 personnes."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Sophie L.</h4>
+                            <p class="text-gray-600 text-sm" data-i18n="testi3Job">Responsable RH</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4" data-i18n="testi3Quote">
+                        "Nous recrutons régulièrement nos techniciens via BTC. Les jeunes sont bien formés et motivés. Un partenariat gagnant-gagnant !"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-100 section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-header">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 section-title" data-i18n="partnersTitle">Nos partenaires</h2>
+                <p class="text-xl text-gray-600 section-subtitle" data-i18n="partnersSubtitle">Des institutions et entreprises qui nous font confiance</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                <div class="bg-white rounded-lg p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-blue-100 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-globe text-2xl text-blue-600"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-700">UNICEF</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-green-100 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-briefcase text-2xl text-green-600"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-700">ANPE</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-orange-100 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-building text-2xl text-orange-600"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-700">Entreprises locales</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-purple-100 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-2xl text-purple-600"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-700">Centres EFTP</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-handshake text-2xl text-red-600"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-700">ONG partenaires</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-center shadow-md">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-users text-2xl text-indigo-600"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-700">Collectivités</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+       <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Colonne 1 : Logo et description -->
+            <div class="md:col-span-1">
+                <div class="mb-6">
+                    <img src="img1.jpg" 
+                         alt="BTC Bénin TVET Centre Logo" 
+                         class="h-[130px] md:h-[150px] w-auto object-contain"
+                         loading="lazy">
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed" data-i18n="footerText">
+                    Former aujourd'hui, employer demain. L'EFTP au service du développement du Bénin.
+                </p>
+            </div>
+            
+            <!-- Colonne 2 : Services -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-green-400" data-i18n="footerServices">
+                    Services
+                </h3>
+                <ul class="space-y-3">
+                    <li><a href="formations.html" class="footer-link" data-i18n="footerTraining">Formations</a></li>
+                    <li><a href="services.html#conseil" class="footer-link" data-i18n="footerConsulting">Conseil</a></li>
+                    <li><a href="services.html#recrutement" class="footer-link" data-i18n="footerRecruitment">Recrutement</a></li>
+                    <li><a href="services.html#recherche" class="footer-link" data-i18n="footerResearch">Recherche</a></li>
+                </ul>
+            </div>
+            
+            <!-- Colonne 3 : Ressources -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-green-400" data-i18n="footerResources">
+                    Ressources
+                </h3>
+                <ul class="space-y-3">
+                    <li><a href="blog/" class="footer-link" data-i18n="footerBlog">Blog</a></li>
+                    <li><a href="temoins/" class="footer-link" data-i18n="footerTestimonials">Témoignages</a></li>
+                    <li><a href="docs/" class="footer-link" data-i18n="footerDoc">Documentation</a></li>
+                    <li><a href="faq/" class="footer-link" data-i18n="footerFAQ">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <!-- Colonne 4 : Contact -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-green-400" data-i18n="footerContact">
+                    Contact
+                </h3>
+                
+                <div class="space-y-4">
+                    <!-- Emails -->
+                    <div>
+                        <p class="font-semibold text-white text-sm mb-2" data-i18n="footerEmails">Emails</p>
+                        <a href="mailto:benintvetcentrebtc@gmail.com" 
+                           class="footer-link-sub mb-1">
+                            <i class="fas fa-envelope mr-2 w-4"></i>
+                            benintvetcentrebtc@gmail.com
+                        </a> <br>
+                        <a href="mailto:tvetconsulting.benin@gmail.com" 
+                           class="footer-link-sub">
+                            <i class="fas fa-envelope mr-2 w-4"></i>
+                            tvetconsulting.benin@gmail.com
+                        </a>
+                    </div>
+                    
+                    <!-- Téléphones -->
+                    <div>
+                        <p class="font-semibold text-white text-sm mb-2" data-i18n="footerPhones">Téléphones</p>
+                        <a href="tel:+22997091907" class="footer-link-sub mb-1">
+                            <i class="fas fa-phone mr-2 w-4"></i>
+                            (+229) 97 09 19 07
+                        </a> <br>
+                        <a href="tel:+22995080923" class="footer-link-sub">
+                            <i class="fas fa-phone mr-2 w-4"></i>
+                            (+229) 95 08 09 23
+                        </a>
+                    </div>
+                    
+                    <!-- Adresse -->
+                    <div>
+                        <p class="font-semibold text-white text-sm mb-2" data-i18n="footerAddress">Adresse</p>
+                        <p class="footer-link-sub">
+                            <i class="fas fa-map-marker-alt mr-2 w-4"></i>
+                            C/14 Avotrou, Akpakpa – Cotonou, Bénin
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Réseaux sociaux -->
+                <div class="mt-6">
+                    <p class="font-semibold text-white text-sm mb-3" data-i18n="footerSocialsTitle">
+                        Suivez-nous
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/share/1Anjz29xcw/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="Facebook">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/benintvetcentre-btc/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="https://youtube.com/@benintvetcentre-btc" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="YouTube">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbAjS02GJP8KGrTzOl3D" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+            <p class="text-gray-400 text-sm">
+                &copy; 2025 <span data-i18n="footerCopyright">Benin TVET Centre</span>. 
+                <span data-i18n="footerRights">Tous droits réservés</span>.
+            </p>
+            <!--<div class="mt-4 flex justify-center space-x-6 text-xs">
+                <a href="mentions-legales/" class="text-gray-500 hover:text-gray-300">Mentions légales</a>
+                <a href="politique-confidentialite/" class="text-gray-500 hover:text-gray-300">Politique de confidentialité</a>
+                <a href="plan-site/" class="text-gray-500 hover:text-gray-300">Plan du site</a>
+            </div>-->
+        </div>
+    </div>
+</footer>
+
+
+     <script src="script.js"></script>
+     <script src="main.js"></script>
+  </body>
+</html>

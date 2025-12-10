@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="formationsTitle">Formations – Bénin TVET Centre</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <style>*{font-family:'Inter',sans-serif;}</style>
+</head>
+<body class="bg-gray-50">
+<nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+        <!-- <div class="text-2xl font-bold text-gradient">BTC</div>
+        <div class="ml-2 text-sm font-medium text-gray-600" data-i18n="navBrand">Bénin TVET Centre</div>-->
+        <img src="img.jpg" alt="BTC Bénin TVET Centre" class="h-[50px] md:h-[63px] w-auto object-contain">
+
+      </div>
+      <div class="hidden md:block">
+        <div class="ml-10 flex items-baseline space-x-8">
+          <a href="index.html" class="nav-link text-gray-700 hover:text-orange-500 transition-colors" data-i18n="navHome">Accueil</a>
+          <a href="about.html" class="nav-link text-gray-700 hover:text-orange-500 transition-colors" data-i18n="navAbout">À propos</a>
+          <a href="services.html" class="nav-link text-gray-700 hover:text-orange-500 transition-colors" data-i18n="navServices">Services</a>
+          <a href="formations.html" class="nav-link text-blue-900 font-medium hover:text-orange-500 transition-colors" data-i18n="navTraining">Formations</a>
+          <a href="contact.html" class="nav-link text-gray-700 hover:text-orange-500 transition-colors" data-i18n="navContact">Contact</a>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div id="language-switcher" class="flex items-center border border-gray-300 rounded-full p-1 bg-gray-100">
+          <button class="lang-btn bg-orange-500 text-white font-semibold text-xs px-3 py-1 rounded-full transition-all" data-lang="fr">FR</button>
+          <button class="lang-btn text-gray-700 font-semibold text-xs px-3 py-1 rounded-full transition-all" data-lang="en">EN</button>
+        </div>
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="text-gray-700 hover:text-orange-500"><i class="fas fa-bars text-xl"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+    <div class="flex flex-col space-y-4 pt-4">
+      <a href="index.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navHome">Accueil</a>
+      <a href="about.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navAbout">À propos</a>
+      <a href="services.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navServices">Services</a>
+      <a href="formations.html" class="text-blue-900 font-medium hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navTraining">Formations</a>
+      <a href="contact.html" class="text-gray-700 hover:text-orange-500 transition-colors px-4 py-2" data-i18n="navContact">Contact</a>
+    </div>
+  </div>
+</nav>
+  
+  <section class="bg-gradient-to-r from-blue-900 to-green-700 pt-24 pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+   <h1 class="text-5xl font-bold text-white mb-6" data-i18n="formationsProgTitle">Nos Programmes</h1>
+    <p class="text-xl text-blue-100 max-w-3xl mx-auto" data-i18n="formationsProgSubtitle">Deux types de formations adaptées à vos besoins et à votre rythme</p>
+  </div>
+  </section>
+  
+<section class="py-20 bg-white">
+  
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <h3 class="text-3xl font-bold text-blue-900 mb-8 text-center">
+          <i class="fas fa-clock mr-2"></i> 
+          <span data-i18n="formationsShortTitle">Formations Courtes</span> 
+          <span class="text-xl font-normal text-gray-600" data-i18n="formationsShortDuration">(1 à 4 semaines)</span>
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <div class="border border-blue-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-blue-100 rounded-lg overflow-hidden">
+                  <img src="img8.jpg" alt="Image de formation Informatique de Base" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsShort1">Informatique de Base</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsShort1Desc">Maîtrisez les outils de bureautique (Word, Excel), Internet, et les principes de sécurité.</p>
+              <a href="#" onclick="openWhatsAppInscription('Informatique de Base')" class="bg-blue-600 hover:bg-blue-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-blue-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-green-100 rounded-lg overflow-hidden">
+                  <img src="imgd.jpg" alt="Image de formation Soft Skills" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsShort2">Soft Skills</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsShort2Desc">Développez la communication efficace, la gestion du temps, et le travail en équipe.</p>
+              <a href="#" onclick="openWhatsAppInscription('Soft Skills')" class="bg-blue-600 hover:bg-blue-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-blue-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-orange-100 rounded-lg overflow-hidden">
+                  <img src="imgc.jpg" alt="Image de formation Initiation Métiers" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsShort3">Initiation Métiers</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsShort3Desc">Acquérez les techniques de base et les fondamentaux par secteur professionnel.</p>
+              <a href="#" onclick="openWhatsAppInscription('Initiation Métiers')" class="bg-blue-600 hover:bg-blue-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-blue-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-red-100 rounded-lg overflow-hidden">
+                  <img src="img6.jpg" alt="Image de formation Entrepreneuriat" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsShort4">Entrepreneuriat</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsShort4Desc">Créez votre entreprise, élaborez votre business plan et gérez vos finances de base.</p>
+              <a href="#" onclick="openWhatsAppInscription('Entrepreneuriat')" class="bg-blue-600 hover:bg-blue-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+          
+      </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-3xl font-bold text-green-700 mb-8 text-center">
+          <i class="fas fa-graduation-cap mr-2"></i> 
+          <span data-i18n="formationsLongTitle">Formations Longues</span> 
+          <span class="text-xl font-normal text-gray-600" data-i18n="formationsLongDuration">(1 à 6 mois)</span>
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+
+          <div class="border border-green-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-green-100 rounded-lg overflow-hidden">
+                  <img src="img3.jpg" alt="Image de formation Plomberie" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsLong1">Plomberie</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsLong1Desc">Installation, maintenance et réparation des systèmes de plomberie et d'assainissement.</p>
+              <a href="#" onclick="openWhatsAppInscription('Plomberie')" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-green-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-blue-100 rounded-lg overflow-hidden">
+                  <img src="img20.jpg" alt="Image de formation Électricité Bâtiment" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsLong2">Électricité Bâtiment</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsLong2Desc">Installation électrique, câblage et respect des normes de sécurité dans le bâtiment.</p>
+              <a href="#" onclick="openWhatsAppInscription('Électricité Bâtiment')" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-green-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-yellow-100 rounded-lg overflow-hidden">
+                  <img src="img10.jpg" alt="Image de formation Maintenance Informatique" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsLong3">Maintenance Informatique</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsLong3Desc">Diagnostic, réparation (hardware/software) et maintenance des équipements informatiques.</p>
+              <a href="#" onclick="openWhatsAppInscription('Maintenance Informatique')" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-green-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-teal-100 rounded-lg overflow-hidden">
+                  <img src="img9.jpg" alt="Image de formation Jardinage, Espaces Verts" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsLong4">Jardinage, Espaces Verts</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsLong4Desc">Compétences en aménagement paysager, entretien des végétaux et horticulture.</p>
+              <a href="#" onclick="openWhatsAppInscription('Jardinage, Espaces Verts')" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-green-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-purple-100 rounded-lg overflow-hidden">
+                  <img src="imga.jpg" alt="Image de formation Assistance Administrative" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsLong5">Assistance Administrative</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsLong5Desc">Formation complète en gestion administrative, comptabilité de base et secrétariat.</p>
+              <a href="#" onclick="openWhatsAppInscription('Assistance Administrative')" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+          <div class="border border-green-200 rounded-xl p-4 text-center bg-white shadow-md hover:shadow-lg transition-shadow">
+              <div class="mb-4 h-32 flex items-center justify-center bg-pink-100 rounded-lg overflow-hidden">
+                  <img src="imgb.jpg" alt="Image de formation Mécanique/Logistique" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+              </div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2" data-i18n="formationsLong6">Mécanique/Logistique</h4>
+              <p class="text-sm text-gray-600 mb-4" data-i18n="formationsLong6Desc">Maintenance mécanique de base, transport et gestion de flotte ou de la chaîne logistique.</p>
+              <a href="#" onclick="openWhatsAppInscription('Mécanique/Logistique')" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded-lg font-semibold text-sm transition-all block" data-i18n="formationsShortBtn">
+                  S'inscrire
+              </a>
+          </div>
+
+      </div>
+  </div>
+</section>
+
+
+
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-16"><h2 class="text-4xl font-bold text-gray-900 mb-4" data-i18n="formationsPedagoTitle">Notre Pédagogie</h2><p class="text-xl text-gray-600 max-w-3xl mx-auto" data-i18n="formationsPedagoSubtitle">Une approche innovante centrée sur la pratique et l'acquisition de compétences réelles</p></div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="space-y-8">
+      <div class="flex items-start"><div class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"><i class="fas fa-percentage text-2xl text-white"></i></div><div><h3 class="text-2xl font-bold text-gray-900 mb-2" data-i18n="formationsPedago1Title">70% Pratique</h3><p class="text-gray-700" data-i18n="formationsPedago1Text">Une approche hands-on avec des ateliers, simulations et projets concrets pour une maîtrise immédiate des compétences</p></div></div>
+      <div class="flex items-start"><div class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"><i class="fas fa-hammer text-2xl text-white"></i></div><div><h3 class="text-2xl font-bold text-gray-900 mb-2" data-i18n="formationsPedago2Title">Ateliers & Chantiers-écoles</h3><p class="text-gray-700" data-i18n="formationsPedago2Text">Des espaces d'apprentissage concrets où les apprenants travaillent sur des projets réels sous supervision d'experts</p></div></div>
+      <div class="flex items-start"><div class="w-16 h-16 bg-orange-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"><i class="fas fa-truck text-2xl text-white"></i></div><div><h3 class="text-2xl font-bold text-gray-900 mb-2" data-i18n="formationsPedago3Title">Formations Mobiles</h3><p class="text-gray-700" data-i18n="formationsPedago3Text">Des équipes pédagogiques mobiles pour atteindre les communautés éloignées et répondre aux besoins locaux</p></div></div>
+      <div class="flex items-start"><div class="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"><i class="fas fa-user-friends text-2xl text-white"></i></div><div><h3 class="text-2xl font-bold text-gray-900 mb-2" data-i18n="formationsPedago4Title">Encadrement Individualisé</h3><p class="text-gray-700" data-i18n="formationsPedago4Text">Un suivi personnalisé avec des tuteurs dédiés pour garantir la réussite de chaque apprenant</p></div></div>
+    </div>
+    <div class="bg-white rounded-2xl p-8 shadow-lg"><h3 class="text-2xl font-bold text-gray-900 mb-6 text-center" data-i18n="formationsAvantagesTitle">Nos Avantages</h3><div class="grid grid-cols-2 gap-6"><div class="text-center"><div class="w-16 h-16 bg-blue-100 rounded-lg mx-auto mb-4 flex items-center justify-center"><i class="fas fa-certificate text-2xl text-blue-600"></i></div><h4 class="font-bold text-gray-900 mb-2" data-i18n="formationsAvantages1Title">Certification</h4><p class="text-sm text-gray-600" data-i18n="formationsAvantages1Text">Diplômes reconnus et certificats professionnels</p></div><div class="text-center"><div class="w-16 h-16 bg-green-100 rounded-lg mx-auto mb-4 flex items-center justify-center"><i class="fas fa-briefcase text-2xl text-green-600"></i></div><h4 class="font-bold text-gray-900 mb-2" data-i18n="formationsAvantages2Title">Insertion</h4><p class="text-sm text-gray-600" data-i18n="formationsAvantages2Text">Accompagnement vers l'emploi ou l'entrepreneuriat</p></div><div class="text-center"><div class="w-16 h-16 bg-orange-100 rounded-lg mx-auto mb-4 flex items-center justify-center"><i class="fas fa-users text-2xl text-orange-600"></i></div><h4 class="font-bold text-gray-900 mb-2" data-i18n="formationsAvantages3Title">Réseau</h4><p class="text-sm text-gray-600" data-i18n="formationsAvantages3Text">Accès à un réseau professionnel d'entreprises partenaires</p></div><div class="text-center"><div class="w-16 h-16 bg-purple-100 rounded-lg mx-auto mb-4 flex items-center justify-center"><i class="fas fa-sync-alt text-2xl text-purple-600"></i></div><h4 class="font-bold text-gray-900 mb-2" data-i18n="formationsAvantages4Title">Continuité</h4><p class="text-sm text-gray-600" data-i18n="formationsAvantages4Text">Suivi post-formation et opportunités de perfectionnement</p></div></div></div>
+  </div>
+</section>
+
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16"><h2 class="text-4xl font-bold text-gray-900 mb-4" data-i18n="formationsProcessTitle">Comment s'inscrire ?</h2><p class="text-xl text-gray-600" data-i18n="formationsProcessSubtitle">Un processus simple et transparent pour intégrer nos formations</p></div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="text-center"><div class="w-20 h-20 bg-blue-500 rounded-full mx-auto mb-6 flex items-center justify-center relative"><span class="text-2xl font-bold text-white">1</span></div><h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="formationsProcess1Title">Informez-vous</h3><p class="text-gray-600" data-i18n="formationsProcess1Text">Consultez nos programmes et choisissez la formation adaptée à vos objectifs</p></div>
+    <div class="text-center"><div class="w-20 h-20 bg-green-500 rounded-full mx-auto mb-6 flex items-center justify-center relative"><span class="text-2xl font-bold text-white">2</span></div><h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="formationsProcess2Title">Candidatez</h3><p class="text-gray-600" data-i18n="formationsProcess2Text">Remplissez le formulaire d'inscription et soumettez vos documents</p></div>
+    <div class="text-center"><div class="w-20 h-20 bg-orange-500 rounded-full mx-auto mb-6 flex items-center justify-center relative"><span class="text-2xl font-bold text-white">3</span></div><h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="formationsProcess3Title">Entretien</h3><p class="text-gray-600" data-i18n="formationsProcess3Text">Participez à un entretien d'orientation pour valider votre projet</p></div>
+    <div class="text-center"><div class="w-20 h-20 bg-purple-500 rounded-full mx-auto mb-6 flex items-center justify-center"><span class="text-2xl font-bold text-white">4</span></div><h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="formationsProcess4Title">Intégrez</h3><p class="text-gray-600" data-i18n="formationsProcess4Text">Confirmez votre inscription et commencez votre formation</p></div>
+  </div>
+</section>
+
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16"><h2 class="text-4xl font-bold text-gray-900 mb-4" data-i18n="formationsTestiTitle">Témoignages</h2><p class="text-xl text-gray-600" data-i18n="formationsTestiSubtitle">Ce que disent nos apprenants de leurs formations</p></div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white rounded-2xl p-8 shadow-lg"><div class="flex items-center mb-6"><div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4"><i class="fas fa-user text-white"></i></div><div><h4 class="font-bold text-gray-900">Amandine K.</h4><p class="text-gray-600 text-sm" data-i18n="formationsTesti1Job">Formation Assistante Administrative</p></div></div><p class="text-gray-700 italic mb-4" data-i18n="formationsTesti1Quote">"La formation m'a permis d'acquérir des compétences concrètes en gestion et bureautique. J'ai été embauchée 2 mois après ma certification."</p><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+    <div class="bg-white rounded-2xl p-8 shadow-lg"><div class="flex items-center mb-6"><div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4"><i class="fas fa-user text-white"></i></div><div><h4 class="font-bold text-gray-900">Kévin M.</h4><p class="text-gray-600 text-sm" data-i18n="formationsTesti2Job">Formation Plomberie</p></div></div><p class="text-gray-700 italic mb-4" data-i18n="formationsTesti2Quote">"J'ai appris les techniques modernes de plomberie avec des formateurs expérimentés. Maintenant je gère ma propre entreprise."</p><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+    <div class="bg-white rounded-2xl p-8 shadow-lg"><div class="flex items-center mb-6"><div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-4"><i class="fas fa-user text-white"></i></div><div><h4 class="font-bold text-gray-900">Fatima D.</h4><p class="text-gray-600 text-sm" data-i18n="formationsTesti3Job">Formation TIC</p></div></div><p class="text-gray-700 italic mb-4" data-i18n="formationsTesti3Quote">"Les formations mobiles nous ont permis d'apprendre dans notre quartier. J'ai maintenant un emploi dans une entreprise de tech."</p><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+  </div>
+</section>
+
+<section class="py-20 bg-gradient-to-r from-blue-900 to-green-700">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><h2 class="text-4xl font-bold text-white mb-6" data-i18n="formationsCTATitle">Prêt à transformer votre avenir ?</h2><p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto" data-i18n="formationsCTAText">Rejoignez nos programmes de formation professionnelle et développez les compétences dont vous avez besoin pour réussir dans le monde du travail.</p><div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="contact.html?subject=formation" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105"><i class="fas fa-plus mr-2"></i><span data-i18n="formationsCTABtn1">S'inscrire maintenant</span></a><a href="contact.html" class="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-8 py-4 rounded-lg font-semibold transition-all"><i class="fas fa-phone mr-2"></i><span data-i18n="formationsCTABtn2">Nous contacter</span></a></div></div>
+</section>
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Colonne 1 : Logo et description -->
+            <div class="md:col-span-1">
+                <div class="mb-6">
+                    <img src="img1.jpg" 
+                         alt="BTC Bénin TVET Centre Logo" 
+                         class="h-[130px] md:h-[150px] w-auto object-contain"
+                         loading="lazy">
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed" data-i18n="footerText">
+                    Former aujourd'hui, employer demain. L'EFTP au service du développement du Bénin.
+                </p>
+            </div>
+            
+            <!-- Colonne 2 : Services -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-green-400" data-i18n="footerServices">
+                    Services
+                </h3>
+                <ul class="space-y-3">
+                    <li><a href="formations.html" class="footer-link" data-i18n="footerTraining">Formations</a></li>
+                    <li><a href="services.html#conseil" class="footer-link" data-i18n="footerConsulting">Conseil</a></li>
+                    <li><a href="services.html#recrutement" class="footer-link" data-i18n="footerRecruitment">Recrutement</a></li>
+                    <li><a href="services.html#recherche" class="footer-link" data-i18n="footerResearch">Recherche</a></li>
+                </ul>
+            </div>
+            
+            <!-- Colonne 3 : Ressources -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-green-400" data-i18n="footerResources">
+                    Ressources
+                </h3>
+                <ul class="space-y-3">
+                    <li><a href="blog/" class="footer-link" data-i18n="footerBlog">Blog</a></li>
+                    <li><a href="temoins/" class="footer-link" data-i18n="footerTestimonials">Témoignages</a></li>
+                    <li><a href="docs/" class="footer-link" data-i18n="footerDoc">Documentation</a></li>
+                    <li><a href="faq/" class="footer-link" data-i18n="footerFAQ">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <!-- Colonne 4 : Contact -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4 text-green-400" data-i18n="footerContact">
+                    Contact
+                </h3>
+                
+                <div class="space-y-4">
+                    <!-- Emails -->
+                    <div>
+                        <p class="font-semibold text-white text-sm mb-2" data-i18n="footerEmails">Emails</p>
+                        <a href="mailto:benintvetcentrebtc@gmail.com" 
+                           class="footer-link-sub mb-1">
+                            <i class="fas fa-envelope mr-2 w-4"></i>
+                            benintvetcentrebtc@gmail.com
+                        </a> <br>
+                        <a href="mailto:tvetconsulting.benin@gmail.com" 
+                           class="footer-link-sub">
+                            <i class="fas fa-envelope mr-2 w-4"></i>
+                            tvetconsulting.benin@gmail.com
+                        </a>
+                    </div>
+                    
+                    <!-- Téléphones -->
+                    <div>
+                        <p class="font-semibold text-white text-sm mb-2" data-i18n="footerPhones">Téléphones</p>
+                        <a href="tel:+22997091907" class="footer-link-sub mb-1">
+                            <i class="fas fa-phone mr-2 w-4"></i>
+                            (+229) 97 09 19 07
+                        </a> <br>
+                        <a href="tel:+22995080923" class="footer-link-sub">
+                            <i class="fas fa-phone mr-2 w-4"></i>
+                            (+229) 95 08 09 23
+                        </a>
+                    </div>
+                    
+                    <!-- Adresse -->
+                    <div>
+                        <p class="font-semibold text-white text-sm mb-2" data-i18n="footerAddress">Adresse</p>
+                        <p class="footer-link-sub">
+                            <i class="fas fa-map-marker-alt mr-2 w-4"></i>
+                            C/14 Avotrou, Akpakpa – Cotonou, Bénin
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Réseaux sociaux -->
+                <div class="mt-6">
+                    <p class="font-semibold text-white text-sm mb-3" data-i18n="footerSocialsTitle">
+                        Suivez-nous
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/share/1Anjz29xcw/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="Facebook">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/benintvetcentre-btc/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="https://youtube.com/@benintvetcentre-btc" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="YouTube">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbAjS02GJP8KGrTzOl3D" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="footer-social-icon" 
+                           aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+            <p class="text-gray-400 text-sm">
+                &copy; 2025 <span data-i18n="footerCopyright">Benin TVET Centre</span>. 
+                <span data-i18n="footerRights">Tous droits réservés</span>.
+            </p>
+          <!-- <div class="mt-4 flex justify-center space-x-6 text-xs">
+                <a href="mentions-legales/" class="text-gray-500 hover:text-gray-300">Mentions légales</a>
+                <a href="politique-confidentialite/" class="text-gray-500 hover:text-gray-300">Politique de confidentialité</a>
+                <a href="plan-site/" class="text-gray-500 hover:text-gray-300">Plan du site</a>
+            </div>-->
+        </div>
+    </div>
+</footer>
+
+
+    <!-- <script src="script.js"></script>-->
+     <script src="main.js"></script>
+  </body>
+</html>
