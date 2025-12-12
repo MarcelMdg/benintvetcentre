@@ -3,7 +3,7 @@
 // ==========================================================
 
 // Le numéro WhatsApp du gérant (à remplacer par le vrai numéro)
-const MANAGER_WHATSAPP_NUMBER = '22946016537'; // Format international sans '+'
+const MANAGER_WHATSAPP_NUMBER = '22997091907'; // Format international sans '+'
 
 function openWhatsAppInscription(formationName) {
     
